@@ -42,6 +42,7 @@ jobs:
         with:
           packages: "platform-tools platforms;android-35 build-tools;35.0.0 cmake;3.22.1 ndk;27.2.12479018"
 
+      # Validate Android SDK license acceptance before building.
       - name: Accept Android SDK licenses
         run: |
           set +o pipefail
