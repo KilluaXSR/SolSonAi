@@ -43,7 +43,12 @@ jobs:
           packages: "platform-tools platforms;android-35 build-tools;35.0.0 cmake;3.22.1 ndk;27.2.12479018"
 
       - name: Accept Android SDK licenses
-        run: yes | sdkmanager --licenses >/dev/null || true
+        run: |
+          set +o pipefail
+          yes | sdkmanager --licenses >/dev/null
+          status=${PIPESTATUS[1]}
+          set -o pipefail
+          exit "$status"
 
       - name: Cache pinned llama.cpp b13267 source
         id: cache-llama
