@@ -8,5 +8,5 @@ kotlin {
 
 dependencies {
     api(project(":core:model"))
-    implementation(libs.kotlinx.coroutines.core)
+    api(libs.kotlinx.coroutines.core)
 }

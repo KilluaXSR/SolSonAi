@@ -23,9 +23,9 @@ android {
 
 dependencies {
     api(project(":core:model"))
+    api(libs.androidx.datastore.preferences)
+    api(libs.kotlinx.coroutines.core)
     implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.datastore.preferences)
-    implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.android)
 
     testImplementation(libs.junit)

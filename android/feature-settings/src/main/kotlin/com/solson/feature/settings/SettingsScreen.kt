@@ -203,6 +203,20 @@ fun SettingsScreen(
                         )
 
                         Text(
+                            text = stringResource(R.string.settings_batch, settings.inference.nBatch),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = palette.inkPrimary
+                        )
+                        Slider(
+                            value = settings.inference.nBatch.toFloat(),
+                            onValueChange = { v ->
+                                val rounded = ((v / 32f).roundToInt() * 32).coerceIn(32, minOf(512, settings.inference.nContext))
+                                onInferenceChange { it.copy(nBatch = rounded) }
+                            },
+                            valueRange = 32f..512f
+                        )
+
+                        Text(
                             text = stringResource(R.string.settings_max_tokens, settings.inference.maxTokens),
                             style = MaterialTheme.typography.bodyMedium,
                             color = palette.inkPrimary

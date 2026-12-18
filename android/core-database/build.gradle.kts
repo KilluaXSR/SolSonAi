@@ -26,9 +26,9 @@ dependencies {
     api(project(":core:model"))
     api(libs.androidx.room.runtime)
     api(libs.androidx.room.ktx)
+    api(libs.kotlinx.coroutines.core)
     implementation(libs.androidx.core.ktx)
     ksp(libs.androidx.room.compiler)
-    implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.android)
 
     testImplementation(libs.junit)

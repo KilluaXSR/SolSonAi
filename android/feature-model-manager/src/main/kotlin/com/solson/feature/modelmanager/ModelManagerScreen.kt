@@ -132,6 +132,11 @@ fun ModelManagerScreen(
                             style = MaterialTheme.typography.bodyMedium,
                             color = palette.inkSecondary
                         )
+                        Text(
+                            text = stringResource(R.string.models_import_hint),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = palette.inkSecondary
+                        )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
                             text = stringResource(
