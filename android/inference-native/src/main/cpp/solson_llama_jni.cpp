@@ -75,7 +75,45 @@ std::string jstring_to_std(JNIEnv * env, jstring jstr) {
 }
 
 jstring std_to_jstring(JNIEnv * env, const std::string & s) {
-    return env->NewStringUTF(s.c_str());
+    std::vector<jchar> utf16;
+    utf16.reserve(s.size());
+    const unsigned char * bytes = reinterpret_cast<const unsigned char *>(s.data());
+    const size_t len = s.size();
+    size_t i = 0;
+    while (i < len) {
+        uint32_t cp = 0xFFFD;
+        unsigned char b0 = bytes[i];
+        if (b0 < 0x80) {
+            cp = b0;
+            i += 1;
+        } else if ((b0 & 0xE0) == 0xC0 && i + 1 < len && (bytes[i + 1] & 0xC0) == 0x80) {
+            cp = ((b0 & 0x1F) << 6) | (bytes[i + 1] & 0x3F);
+            if (cp < 0x80) cp = 0xFFFD;
+            i += 2;
+        } else if ((b0 & 0xF0) == 0xE0 && i + 2 < len &&
+                   (bytes[i + 1] & 0xC0) == 0x80 && (bytes[i + 2] & 0xC0) == 0x80) {
+            cp = ((b0 & 0x0F) << 12) | ((bytes[i + 1] & 0x3F) << 6) | (bytes[i + 2] & 0x3F);
+            if (cp < 0x800 || (cp >= 0xD800 && cp <= 0xDFFF)) cp = 0xFFFD;
+            i += 3;
+        } else if ((b0 & 0xF8) == 0xF0 && i + 3 < len &&
+                   (bytes[i + 1] & 0xC0) == 0x80 && (bytes[i + 2] & 0xC0) == 0x80 &&
+                   (bytes[i + 3] & 0xC0) == 0x80) {
+            cp = ((b0 & 0x07) << 18) | ((bytes[i + 1] & 0x3F) << 12) |
+                 ((bytes[i + 2] & 0x3F) << 6) | (bytes[i + 3] & 0x3F);
+            if (cp < 0x10000 || cp > 0x10FFFF) cp = 0xFFFD;
+            i += 4;
+        } else {
+            i += 1;
+        }
+        if (cp <= 0xFFFF) {
+            utf16.push_back(static_cast<jchar>(cp));
+        } else {
+            cp -= 0x10000;
+            utf16.push_back(static_cast<jchar>(0xD800 + (cp >> 10)));
+            utf16.push_back(static_cast<jchar>(0xDC00 + (cp & 0x3FF)));
+        }
+    }
+    return env->NewString(utf16.empty() ? reinterpret_cast<const jchar *>(u"") : utf16.data(), static_cast<jsize>(utf16.size()));
 }
 
 std::string make_error_json(const std::string & msg) {
@@ -140,10 +178,8 @@ Java_com_solson_inference_nativeengine_NativeLlamaBridge_nativeInit(
     }
     llama_log_set(android_llama_log, nullptr);
     const std::string lib_dir = jstring_to_std(env, jNativeLibDir);
-    if (!lib_dir.empty()) {
-        LOGI("Loading ggml backends from %s", lib_dir.c_str());
-        ggml_backend_load_all_from_path(lib_dir.c_str());
-    }
+    LOGI("Initializing llama.cpp backends (nativeLibraryDir=%s)", lib_dir.c_str());
+    ggml_backend_load_all();
     llama_backend_init();
     g_backend_initialized.store(true);
     LOGI("SolSon llama.cpp backend initialized");

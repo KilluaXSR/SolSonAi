@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SolSon</string>
+    <string name="brand_subtitle">Local On-Device Intelligence</string>
+
+    <!-- Navigation -->
+    <string name="nav_main_section">Workspace</string>
+    <string name="nav_new_chat">New Chat</string>
+    <string name="nav_media_library">Media Library</string>
+    <string name="nav_memory">User Memory</string>
+    <string name="nav_models">AI Models</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_history_section">Conversation History</string>
+    <string name="nav_no_history">No saved conversations yet</string>
+    <string name="nav_open_menu">Open menu</string>
+    <string name="nav_back">Back</string>
+
+    <!-- Chat -->
+    <string name="chat_title_default">New chat %1$d</string>
+    <string name="chat_welcome_headline">SolSon Ready</string>
+    <string name="chat_welcome_sub">Offline-first local AI running natively on ARM64.</string>
+    <string name="chat_model_missing_banner">No local model downloaded yet. Open AI Models to select and download Qwen3-0.6B or Qwen3-1.7B.</string>
+    <string name="chat_open_models">Manage Models</string>
+    <string name="chat_input_hint">Ask SolSon anything...</string>
+    <string name="chat_send">Send</string>
+    <string name="chat_stop">Stop</string>
+    <string name="chat_voice_input">Voice input</string>
+    <string name="chat_web_search_toggle">Include live web search</string>
+    <string name="chat_phase_loading">Loading model into memory...</string>
+    <string name="chat_phase_preparing">Preparing prompt...</string>
+    <string name="chat_phase_prefilling">Reading prompt context...</string>
+    <string name="chat_phase_generating">Generating response (%1$d tokens)...</string>
+    <string name="chat_phase_finalizing">Finalizing output...</string>
+    <string name="chat_phase_searching">Searching the web...</string>
+    <string name="chat_action_copy">Copy</string>
+    <string name="chat_action_regenerate">Regenerate</string>
+    <string name="chat_action_retry">Retry</string>
+    <string name="chat_action_like">Helpful</string>
+    <string name="chat_action_dislike">Unhelpful</string>
+    <string name="chat_copied">Copied to clipboard</string>
+    <string name="chat_rename">Rename</string>
+    <string name="chat_delete">Delete</string>
+    <string name="chat_rename_title">Rename Conversation</string>
+    <string name="chat_cancel">Cancel</string>
+    <string name="chat_save">Save</string>
+    <string name="chat_confirm_delete">Delete this conversation permanently?</string>
+    <string name="chat_sources_header">Web References</string>
+    <string name="chat_thinking_header">Reasoning Trace</string>
+    <string name="chat_stopped_notice">Generation stopped.</string>
+    <string name="chat_no_active_model_ready">Selected model is not downloaded or ready. Download or import a GGUF model first.</string>
+
+    <!-- Model Manager -->
+    <string name="models_title">AI Models</string>
+    <string name="models_subtitle">Models are downloaded only on explicit user request and never bundled inside the APK.</string>
+    <string name="models_free_storage">Available device storage: %1$s</string>
+    <string name="models_free_ram">Estimated free RAM: %1$s MB</string>
+    <string name="models_status_not_downloaded">Not downloaded</string>
+    <string name="models_status_queued">Queued</string>
+    <string name="models_status_downloading">Downloading</string>
+    <string name="models_status_paused">Paused</string>
+    <string name="models_status_verifying">Verifying SHA-256 &amp; GGUF...</string>
+    <string name="models_status_ready">Verified &amp; Ready</string>
+    <string name="models_status_failed">Failed</string>
+    <string name="models_btn_download">Download</string>
+    <string name="models_btn_pause">Pause</string>
+    <string name="models_btn_resume">Resume</string>
+    <string name="models_btn_cancel">Cancel</string>
+    <string name="models_btn_retry">Retry</string>
+    <string name="models_btn_activate">Set Active</string>
+    <string name="models_btn_active">Active Model</string>
+    <string name="models_btn_delete">Delete</string>
+    <string name="models_btn_import_local">Import Local GGUF</string>
+    <string name="models_import_hint">Already have qwen3.gguf or qwen3-1.7b.gguf on your device? Pick which slot to import into.</string>
+    <string name="models_ram_policy">Single-model RAM policy: SolSon automatically unloads the current model before loading another.</string>
+    <string name="models_sha_label">SHA-256: %1$s</string>
+    <string name="models_size_label">Expected size: %1$s</string>
+    <string name="models_quant_label">Quantization: %1$s • Parameters: %2$s</string>
+
+    <!-- Memory -->
+    <string name="memory_title">User Memory</string>
+    <string name="memory_subtitle">Stored privately on this device and injected into prompts when enabled.</string>
+    <string name="memory_field_name">Name</string>
+    <string name="memory_field_description">User Description</string>
+    <string name="memory_field_topic">Interesting Topics</string>
+    <string name="memory_field_characteristic">General Characteristics &amp; Preferences</string>
+    <string name="memory_save_profile">Save Profile</string>
+    <string name="memory_notes_header">Custom Memory Notes</string>
+    <string name="memory_add_note">Add Note</string>
+    <string name="memory_note_title">Title</string>
+    <string name="memory_note_content">Details</string>
+    <string name="memory_clear_all">Clear All Memory</string>
+    <string name="memory_saved_toast">Memory saved</string>
+
+    <!-- Media -->
+    <string name="media_title">Media Library</string>
+    <string name="media_honest_notice">Text-Only Models Active: Qwen3-0.6B and Qwen3-1.7B are text-only language models and do not inspect image pixels. You can still browse and organize local photos via Android Photo Picker.</string>
+    <string name="media_pick_photos">Pick Photos</string>
+    <string name="media_scan_device">Load Device Gallery</string>
+    <string name="media_empty">No media selected yet.</string>
+    <string name="media_permission_needed">Media read permission is required to list device gallery items, or use Android Photo Picker without broad storage permission.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_appearance">Appearance &amp; Language</string>
+    <string name="settings_theme_label">Theme</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_language_label">Language</string>
+    <string name="settings_lang_en">English (LTR)</string>
+    <string name="settings_lang_ar">العربية (RTL)</string>
+    <string name="settings_section_inference">Inference &amp; Hardware Tuning</string>
+    <string name="settings_preset_rmx">Apply realme RMX3834 (3.7 GB RAM) Safe Preset</string>
+    <string name="settings_threads">CPU Threads: %1$d</string>
+    <string name="settings_context">Context Length: %1$d</string>
+    <string name="settings_batch">Batch Size: %1$d</string>
+    <string name="settings_max_tokens">Max Generation Tokens: %1$d</string>
+    <string name="settings_temperature">Temperature: %1$.2f</string>
+    <string name="settings_thinking_toggle">Allow Qwen3 Thinking Trace</string>
+    <string name="settings_memory_toggle">Include User Memory in Prompts</string>
+    <string name="settings_benchmark_run">Run On-Device Benchmark</string>
+    <string name="settings_benchmark_running">Benchmarking active model...</string>
+    <string name="settings_section_search">Web Search Provider</string>
+    <string name="settings_search_enable">Enable Web Search Tool</string>
+    <string name="settings_brave_key">Brave Search API Key (Optional — Wikipedia JSON API used when blank)</string>
+    <string name="settings_section_privacy">Privacy &amp; Storage Architecture</string>
+    <string name="settings_privacy_body">Conversations, settings, and user memory reside in app-private Android sandbox storage (allowBackup=false, zero analytics, zero login, zero cloud sync). Note: Room SQLite and DataStore use standard OS app-sandbox protection rather than custom SQLCipher application-level encryption.</string>
+</resources>

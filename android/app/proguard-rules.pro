@@ -1,0 +1,2 @@
+-keep class com.solson.core.model.** { *; }
+-keep class com.solson.inference.api.** { *; }

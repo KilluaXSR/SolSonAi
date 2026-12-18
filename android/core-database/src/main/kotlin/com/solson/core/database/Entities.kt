@@ -1,0 +1,75 @@
+package com.solson.core.database
+
+import androidx.room.Entity
+import androidx.room.ForeignKey
+import androidx.room.Index
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "conversations")
+data class ConversationEntity(
+    @PrimaryKey val id: String,
+    val title: String,
+    val sequenceNumber: Int,
+    val createdAtMillis: Long,
+    val updatedAtMillis: Long,
+    val activeModelWireId: String?
+)
+
+@Entity(
+    tableName = "messages",
+    foreignKeys = [
+        ForeignKey(
+            entity = ConversationEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["conversationId"],
+            onDelete = ForeignKey.CASCADE
+        )
+    ],
+    indices = [Index(value = ["conversationId", "createdAtMillis"])]
+)
+data class MessageEntity(
+    @PrimaryKey val id: String,
+    val conversationId: String,
+    val role: String,
+    val content: String,
+    val reasoningContent: String?,
+    val createdAtMillis: Long,
+    val modelShortCode: String?,
+    val tokensPerSecond: Float?,
+    val latencyMs: Long?,
+    val feedback: Int,
+    val isError: Boolean
+)
+
+@Entity(tableName = "user_memory_profile")
+data class UserMemoryProfileEntity(
+    @PrimaryKey val id: Int = 1,
+    val name: String,
+    val userDescription: String,
+    val interestingTopic: String,
+    val generalCharacteristic: String,
+    val updatedAtMillis: Long
+)
+
+@Entity(tableName = "memory_notes")
+data class MemoryNoteEntity(
+    @PrimaryKey val id: String,
+    val title: String,
+    val content: String,
+    val createdAtMillis: Long,
+    val updatedAtMillis: Long
+)
+
+@Entity(tableName = "model_records")
+data class ModelRecordEntity(
+    @PrimaryKey val wireId: String,
+    val status: String,
+    val downloadedBytes: Long,
+    val totalBytes: Long,
+    val eTag: String?,
+    val verifiedSha256: String?,
+    val verifiedNativeGguf: Boolean,
+    val localFilePath: String?,
+    val errorReason: String?,
+    val updatedAtMillis: Long
+)

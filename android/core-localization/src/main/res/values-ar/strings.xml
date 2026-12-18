@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SolSon</string>
+    <string name="brand_subtitle">ذكاء محلي بالكامل على جهازك</string>
+
+    <!-- Navigation -->
+    <string name="nav_main_section">مساحة العمل</string>
+    <string name="nav_new_chat">محادثة جديدة</string>
+    <string name="nav_media_library">مكتبة الوسائط</string>
+    <string name="nav_memory">الذاكرة الدائمة</string>
+    <string name="nav_models">النماذج المحلية</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="nav_history_section">سجل المحادثات</string>
+    <string name="nav_no_history">لا توجد محادثات محفوظة بعد</string>
+    <string name="nav_open_menu">فتح القائمة</string>
+    <string name="nav_back">رجوع</string>
+
+    <!-- Chat -->
+    <string name="chat_title_default">محادثة جديدة %1$d</string>
+    <string name="chat_welcome_headline">SolSon جاهز</string>
+    <string name="chat_welcome_sub">مساعد ذكاء اصطناعي محلي يعمل بدون إنترنت أصلياً على ARM64.</string>
+    <string name="chat_model_missing_banner">لا يوجد نموذج محلي مُنزّل بعد. افتح النماذج المحلية لاختيار وتنزيل Qwen3-0.6B أو Qwen3-1.7B.</string>
+    <string name="chat_open_models">إدارة النماذج</string>
+    <string name="chat_input_hint">اكتب رسالتك لـ SolSon...</string>
+    <string name="chat_send">إرسال</string>
+    <string name="chat_stop">إيقاف</string>
+    <string name="chat_voice_input">إدخال صوتي</string>
+    <string name="chat_web_search_toggle">تضمين بحث الويب</string>
+    <string name="chat_phase_loading">جاري تحميل النموذج إلى الذاكرة...</string>
+    <string name="chat_phase_preparing">جاري تحضير السياق...</string>
+    <string name="chat_phase_prefilling">جاري قراءة الرسالة...</string>
+    <string name="chat_phase_generating">جاري توليد الإجابة (%1$d رمز)...</string>
+    <string name="chat_phase_finalizing">جاري تنسيق الإجابة...</string>
+    <string name="chat_phase_searching">جاري البحث في الويب...</string>
+    <string name="chat_action_copy">نسخ</string>
+    <string name="chat_action_regenerate">إعادة توليد</string>
+    <string name="chat_action_retry">إعادة المحاولة</string>
+    <string name="chat_action_like">مفيد</string>
+    <string name="chat_action_dislike">غير مفيد</string>
+    <string name="chat_copied">تم النسخ</string>
+    <string name="chat_rename">إعادة تسمية</string>
+    <string name="chat_delete">حذف</string>
+    <string name="chat_rename_title">تغيير اسم المحادثة</string>
+    <string name="chat_cancel">إلغاء</string>
+    <string name="chat_save">حفظ</string>
+    <string name="chat_confirm_delete">هل تريد حذف هذه المحادثة نهائياً؟</string>
+    <string name="chat_sources_header">مصادر الويب</string>
+    <string name="chat_thinking_header">مسار التفكير</string>
+    <string name="chat_stopped_notice">تم إيقاف التوليد.</string>
+    <string name="chat_no_active_model_ready">النموذج المحدد غير جاهز. قم بتنزيل أو استيراد ملف GGUF أولاً.</string>
+
+    <!-- Model Manager -->
+    <string name="models_title">النماذج المحلية</string>
+    <string name="models_subtitle">يتم تنزيل النماذج فقط بناءً على اختيارك الصريح ولا يتم دمجها داخل ملف APK.</string>
+    <string name="models_free_storage">المساحة المتوفرة على الجهاز: %1$s</string>
+    <string name="models_free_ram">الذاكرة الحرة التقديرية: %1$s MB</string>
+    <string name="models_status_not_downloaded">غير مُنزّل</string>
+    <string name="models_status_queued">في قائمة الانتظار</string>
+    <string name="models_status_downloading">جاري التنزيل</string>
+    <string name="models_status_paused">متوقف مؤقتاً</string>
+    <string name="models_status_verifying">جاري التحقق من SHA-256 وGGUF...</string>
+    <string name="models_status_ready">موثّق وجاهز</string>
+    <string name="models_status_failed">فشل التنزيل</string>
+    <string name="models_btn_download">تنزيل</string>
+    <string name="models_btn_pause">إيقاف مؤقت</string>
+    <string name="models_btn_resume">استئناف</string>
+    <string name="models_btn_cancel">إلغاء</string>
+    <string name="models_btn_retry">إعادة المحاولة</string>
+    <string name="models_btn_activate">تعيين كنشط</string>
+    <string name="models_btn_active">النموذج النشط</string>
+    <string name="models_btn_delete">حذف</string>
+    <string name="models_btn_import_local">استيراد ملف GGUF محلي</string>
+    <string name="models_import_hint">هل لديك qwen3.gguf أو qwen3-1.7b.gguf على جهازك بالفعل؟ اختر الخانة لاستيراده.</string>
+    <string name="models_ram_policy">سياسة نموذج واحد في الذاكرة: يقوم SolSon بتفريغ النموذج الحالي تلقائياً قبل تحميل الآخر.</string>
+    <string name="models_sha_label">SHA-256: %1$s</string>
+    <string name="models_size_label">الحجم المتوقع: %1$s</string>
+    <string name="models_quant_label">الضغط: %1$s • المعاملات: %2$s</string>
+
+    <!-- Memory -->
+    <string name="memory_title">الذاكرة الدائمة</string>
+    <string name="memory_subtitle">محفوظة محلياً على جهازك وتُدمج في المحادثات عند التفعيل.</string>
+    <string name="memory_field_name">الاسم</string>
+    <string name="memory_field_description">وصف المستخدم</string>
+    <string name="memory_field_topic">الاهتمامات والمواضيع</string>
+    <string name="memory_field_characteristic">الخصائص والتفضيلات العامة</string>
+    <string name="memory_save_profile">حفظ الملف الشخصي</string>
+    <string name="memory_notes_header">ملاحظات الذاكرة المخصصة</string>
+    <string name="memory_add_note">إضافة ملاحظة</string>
+    <string name="memory_note_title">العنوان</string>
+    <string name="memory_note_content">التفاصيل</string>
+    <string name="memory_clear_all">مسح كل الذاكرة</string>
+    <string name="memory_saved_toast">تم حفظ الذاكرة</string>
+
+    <!-- Media -->
+    <string name="media_title">مكتبة الوسائط</string>
+    <string name="media_honest_notice">النماذج النشطة نصية فقط: نموذجا Qwen3-0.6B وQwen3-1.7B يعالجان النصوص فقط ولا يحللان محتوى الصور. يمكنك تصفح وتنظيم صورك المحلية عبر منتقي صور أندرويد.</string>
+    <string name="media_pick_photos">اختيار صور</string>
+    <string name="media_scan_device">عرض معرض الجهاز</string>
+    <string name="media_empty">لم يتم اختيار وسائط بعد.</string>
+    <string name="media_permission_needed">مطلوب إذن قراءة الوسائط لعرض معرض الجهاز، أو استخدم منتقي الصور بدون إذن تخزين واسع.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_section_appearance">المظهر واللغة</string>
+    <string name="settings_theme_label">السمة</string>
+    <string name="settings_theme_system">النظام</string>
+    <string name="settings_theme_light">فاتح</string>
+    <string name="settings_theme_dark">داكن</string>
+    <string name="settings_language_label">اللغة</string>
+    <string name="settings_lang_en">English (LTR)</string>
+    <string name="settings_lang_ar">العربية (RTL)</string>
+    <string name="settings_section_inference">ضبط الاستدلال والعتاد</string>
+    <string name="settings_preset_rmx">تطبيق الإعداد الآمن لجهاز realme RMX3834 (3.7 GB RAM)</string>
+    <string name="settings_threads">مسارات المعالج: %1$d</string>
+    <string name="settings_context">طول السياق: %1$d</string>
+    <string name="settings_batch">حجم الدفعة: %1$d</string>
+    <string name="settings_max_tokens">أقصى عدد للرموز: %1$d</string>
+    <string name="settings_temperature">الحرارة (Temperature): %1$.2f</string>
+    <string name="settings_thinking_toggle">السماح بمسار تفكير Qwen3</string>
+    <string name="settings_memory_toggle">تضمين الذاكرة الدائمة في الرسائل</string>
+    <string name="settings_benchmark_run">تشغيل اختبار الأداء على الجهاز</string>
+    <string name="settings_benchmark_running">جاري قياس سرعة النموذج النشط...</string>
+    <string name="settings_section_search">مزود بحث الويب</string>
+    <string name="settings_search_enable">تفعيل أداة البحث في الويب</string>
+    <string name="settings_brave_key">مفتاح Brave Search API (اختياري — يُستخدم Wikipedia JSON API عند تركه فارغاً)</string>
+    <string name="settings_section_privacy">الخصوصية وبنية التخزين</string>
+    <string name="settings_privacy_body">تُحفظ المحادثات والإعدادات والذاكرة في التخزين الخاص بالتطبيق على الجهاز (allowBackup=false، بدون تتبع، بدون تسجيل دخول، بدون مزامنة سحابية). ملاحظة: يستخدم Room SQLite وDataStore حماية عزل التطبيق القياسية في أندرويد وليس تشفير SQLCipher على مستوى التطبيق.</string>
+</resources>

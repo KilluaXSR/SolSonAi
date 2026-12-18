@@ -6,3 +6,9 @@ coverage/
 *.log
 .env*
 !.env.example
+android/.gradle/
+android/local.properties
+android/**/build/
+android/**/.cxx/
+android/inference-native/src/main/cpp/llama.cpp/
+android/releases/

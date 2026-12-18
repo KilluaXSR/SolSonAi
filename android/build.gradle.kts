@@ -7,3 +7,9 @@ plugins {
     alias(libs.plugins.kotlin.serialization) apply false
     alias(libs.plugins.ksp) apply false
 }
+
+subprojects {
+    tasks.withType<Test>().configureEach {
+        jvmArgs("-Xmx512m", "-Djava.net.preferIPv4Stack=true")
+    }
+}

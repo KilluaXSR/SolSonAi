@@ -18,7 +18,13 @@ if(DEFINED ANDROID_ABI)
     endif()
 endif()
 
-set(LLAMA_SRC "${CMAKE_CURRENT_LIST_DIR}/llama.cpp")
+if(DEFINED LLAMA_CPP_DIR AND EXISTS "${LLAMA_CPP_DIR}/CMakeLists.txt")
+    set(LLAMA_SRC "${LLAMA_CPP_DIR}")
+elseif(EXISTS "${CMAKE_CURRENT_LIST_DIR}/llama.cpp/CMakeLists.txt")
+    set(LLAMA_SRC "${CMAKE_CURRENT_LIST_DIR}/llama.cpp")
+else()
+    message(FATAL_ERROR "llama.cpp b13267 source not found. Run ./scripts/fetch-llama-cpp.sh or pass -DLLAMA_CPP_DIR=...")
+endif()
 add_subdirectory("${LLAMA_SRC}" build-llama)
 
 add_library(solson_llama SHARED
