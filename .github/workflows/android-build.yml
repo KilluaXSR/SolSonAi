@@ -73,10 +73,6 @@ jobs:
           test -f ./gradle/wrapper/gradle-wrapper.jar
           ./gradlew --version
 
-      - name: Build native ARM64 library (:inference:native)
-        working-directory: android
-        run: ./gradlew :inference:native:assembleDebug --stacktrace --console=plain
-
       - name: Verify 16 KB ELF LOAD alignment on compiled arm64-v8a .so libraries
         run: |
           READELF="$ANDROID_HOME/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf"
@@ -94,13 +90,11 @@ jobs:
             fi
           done
 
-      - name: Run unit tests and Android lint across all modules
+      # Keep all Gradle work in one invocation: one configuration phase, shared task graph,
+      # and no repeated Gradle startup between native build, tests, lint, and APK packaging.
+      - name: Build, test, lint, and package SolSon Debug APK
         working-directory: android
-        run: ./gradlew :core:model:test testDebugUnitTest lintDebug --stacktrace --console=plain
-
-      - name: Build complete SolSon Debug APK
-        working-directory: android
-        run: ./gradlew :app:assembleDebug --stacktrace --console=plain
+        run: ./gradlew :inference:native:assembleDebug :core:model:test testDebugUnitTest lintDebug :app:assembleDebug --stacktrace --console=plain
 
       - name: Verify APK zipalign (16 KB), ARM64 native lib, and absence of GGUF weights
         run: |
