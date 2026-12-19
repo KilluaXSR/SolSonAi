@@ -197,11 +197,12 @@ private fun MediaThumbnailTile(entry: MediaItemEntry) {
     val context = LocalContext.current
     val palette = LocalSolSonPalette.current
     val thumb by produceState<Bitmap?>(initialValue = null, entry.uri) {
-        value = withContext(Dispatchers.IO) {
+        val loadedThumbnail = withContext(Dispatchers.IO) {
             runCatching {
                 context.contentResolver.loadThumbnail(entry.uri, Size(256, 256), null)
             }.getOrNull()
         }
+        value = loadedThumbnail
     }
 
     Column(
